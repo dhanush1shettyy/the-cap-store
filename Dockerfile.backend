@@ -1,0 +1,19 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Copy backend requirements first
+COPY backend/requirements.txt ./backend/requirements.txt
+
+# Install python dependencies
+RUN pip install --no-cache-dir -r backend/requirements.txt
+
+# Copy all codebase (frontend + backend, or just backend)
+COPY . .
+
+# Set python path to find modules properly
+ENV PYTHONPATH=/app
+
+EXPOSE 8000
+
+CMD ["uvicorn", "backend.app.main:app", "--host", "0.0.0.0", "--port", "8000"]
