@@ -117,8 +117,7 @@
   left: 50%;
   transform: translateX(-50%);
   width: 220px;
-  max-height: 70vh;
-  overflow-y: auto;
+  overflow: visible;
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
@@ -156,6 +155,74 @@
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: var(--primary-red);
+}
+
+.submenuContainer {
+  position: relative;
+  width: 100%;
+}
+
+.dropdownItemWithChevron {
+  width: 100%;
+  padding: 0.65rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: var(--transition-snappy);
+  cursor: pointer;
+}
+
+.dropdownItemWithChevron:hover,
+.submenuContainer:hover .dropdownItemWithChevron {
+  background-color: var(--bg-card-hover);
+  color: var(--primary-red);
+  padding-left: 1.5rem;
+}
+
+.chevronIcon {
+  transition: transform var(--transition-smooth);
+}
+
+.dropdownItemWithChevron:hover .chevronIcon,
+.submenuContainer:hover .chevronIcon {
+  transform: translateX(3px);
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: -8px;
+  left: calc(100% - 1px);
+  width: 220px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  padding: 0.5rem 0;
+  flex-direction: column;
+  z-index: 1020;
+  animation: submenuFade 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@keyframes submenuFade {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.submenuContainer:hover .submenu,
+.submenuShow {
+  display: flex !important;
 }
 
 .dropdownItem {
@@ -400,5 +467,49 @@
 
   .searchForm {
     display: none; /* Hide standard search in mobile layout, handle elsewhere */
+  }
+
+  .submenuContainer {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dropdownItemWithChevron {
+    justify-content: center;
+    cursor: default;
+    background-color: transparent !important;
+    color: var(--primary-red);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    padding: 0.5rem 1.25rem 0.25rem;
+    transition: none;
+  }
+
+  .dropdownItemWithChevron:hover,
+  .submenuContainer:hover .dropdownItemWithChevron {
+    padding-left: 1.25rem;
+    background-color: transparent !important;
+    color: var(--primary-red);
+  }
+
+  .chevronIcon {
+    display: none;
+  }
+
+  .submenu {
+    position: static;
+    display: flex;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    background-color: transparent;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    animation: none;
   }
 }

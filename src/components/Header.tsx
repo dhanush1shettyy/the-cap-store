@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ShoppingBag, User, Search, ChevronDown, LogOut } from 'lucide-react';
+import { ShoppingBag, User, Search, ChevronDown, LogOut, ChevronRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import styles from './Header.module.css';
@@ -16,6 +16,7 @@ export const Header: React.FC = () => {
   
   const [searchQuery, setSearchQuery] = useState('');
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isSubmenuOpen, setIsSubmenuOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   
@@ -45,6 +46,7 @@ export const Header: React.FC = () => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsDropdownOpen(false);
+        setIsSubmenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -100,7 +102,10 @@ export const Header: React.FC = () => {
             {isDropdownOpen && (
               <div 
                 className={styles.dropdownMenu}
-                onMouseLeave={() => setIsDropdownOpen(false)}
+                onMouseLeave={() => {
+                  setIsDropdownOpen(false);
+                  setIsSubmenuOpen(false);
+                }}
               >
                 <button 
                   onClick={() => handleShopDropdownClick('all')} 
@@ -109,20 +114,34 @@ export const Header: React.FC = () => {
                   Shop All Caps
                 </button>
                 <div className={styles.dropdownDivider}></div>
-                <span className={styles.dropdownLabel}>Shop by Brand</span>
-                {['Supreme', 'BAPE', 'Off-White', 'Stüssy', 'Carhartt WIP', 'New Era'].map((brand) => (
-                  <button
-                    key={brand}
-                    onClick={() => {
-                      setIsDropdownOpen(false);
-                      setIsMobileMenuOpen(false);
-                      router.push(`/shop?brand=${encodeURIComponent(brand)}`);
+                <div className={styles.submenuContainer}>
+                  <div 
+                    className={styles.dropdownItemWithChevron}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setIsSubmenuOpen(!isSubmenuOpen);
                     }}
-                    className={styles.dropdownItem}
                   >
-                    {brand}
-                  </button>
-                ))}
+                    <span>Shop by Brand</span>
+                    <ChevronRight size={14} className={styles.chevronIcon} />
+                  </div>
+                  <div className={`${styles.submenu} ${isSubmenuOpen ? styles.submenuShow : ''}`}>
+                    {['Supreme', 'BAPE', 'Off-White', 'Stüssy', 'Carhartt WIP', 'New Era'].map((brand) => (
+                      <button
+                        key={brand}
+                        onClick={() => {
+                          setIsDropdownOpen(false);
+                          setIsSubmenuOpen(false);
+                          setIsMobileMenuOpen(false);
+                          router.push(`/shop?brand=${encodeURIComponent(brand)}`);
+                        }}
+                        className={styles.dropdownItem}
+                      >
+                        {brand}
+                      </button>
+                    ))}
+                  </div>
+                </div>
                 <div className={styles.dropdownDivider}></div>
                 <button 
                   onClick={() => handleShopDropdownClick('popularity')} 

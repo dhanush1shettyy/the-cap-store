@@ -141,25 +141,9 @@ function ShopContent() {
             </div>
           )}
 
-          {/* Category Filter */}
-          <div className={styles.filterSection}>
-            <h4>Cap Styles</h4>
-            <div className={styles.options}>
-              {['Snapbacks', 'Dad Caps', 'Camp Caps', 'Fitted Caps', 'Streetwear', 'Truckers'].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => handleApplyFilters(categoryFilter === cat.toLowerCase() ? '' : cat.toLowerCase(), brandFilter, sortBy)}
-                  className={`${styles.filterOpt} ${categoryFilter === cat.toLowerCase() ? styles.activeOpt : ''}`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-
           {/* Brand Filter */}
           <div className={styles.filterSection}>
-            <h4>Streetwear Brands</h4>
+            <h4>Brands</h4>
             <div className={styles.options}>
               {['Supreme', 'BAPE', 'Off-White', 'Stüssy', 'Carhartt WIP', 'New Era'].map((brand) => (
                 <button

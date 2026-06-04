@@ -3,7 +3,7 @@
 export const dynamic = 'force-dynamic';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ShoppingBag, ArrowLeft, Plus, Minus, Star, Heart, Shield } from 'lucide-react';
@@ -121,14 +121,12 @@ export default function ProductDetailPage({ params }: PageProps) {
           <div className={styles.imageSection}>
             <div className={styles.imageWrapper}>
               {product.image_url ? (
-                <Image
-                  src={product.image_url}
-                  alt={product.name}
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  style={{ objectFit: 'cover' }}
-                />
+            <img
+              src={product.image_url}
+              alt={product.name}
+              className={styles.image}
+              loading="lazy"
+            />
               ) : (
                 <div className={styles.imagePlaceholder}>STREETWEAR CROWN</div>
               )}

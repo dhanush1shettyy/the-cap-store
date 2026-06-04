@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ShoppingBag, Eye } from 'lucide-react';
 import { Product } from '../types';
@@ -26,13 +25,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       {/* Image container */}
       <div className={styles.imageContainer}>
         {product.image_url ? (
-          <Image
+          <img
             src={product.image_url}
             alt={product.name}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className={styles.image}
-            style={{ objectFit: 'cover' }}
+            loading="lazy"
           />
         ) : (
           <div className={styles.imagePlaceholder}>CAP IMAGE</div>
