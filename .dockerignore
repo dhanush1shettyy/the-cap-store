@@ -1,0 +1,15 @@
+node_modules
+.next
+out
+build
+dist
+.git
+.gitignore
+.dockerignore
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+tsconfig.tsbuildinfo
+next-env.d.ts
