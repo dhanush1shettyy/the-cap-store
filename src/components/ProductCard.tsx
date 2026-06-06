@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ShoppingBag, Eye } from 'lucide-react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
@@ -13,11 +14,19 @@ interface ProductCardProps {
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { addToCart } = useCart();
+  const router = useRouter();
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     addToCart(product, 1);
+  };
+
+  const handleBuyNow = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product, 1, false);
+    router.push('/checkout/summary');
   };
 
   return (
@@ -69,6 +78,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           <span className={styles.price}>${product.price.toFixed(2)}</span>
           <span className={styles.category}>{product.category}</span>
         </div>
+        <button 
+          onClick={handleBuyNow} 
+          className={styles.buyNowBtn}
+          aria-label={`Buy ${product.name} now`}
+        >
+          BUY NOW
+        </button>
       </div>
     </Link>
   );

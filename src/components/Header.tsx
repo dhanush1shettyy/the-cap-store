@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ShoppingBag, User, Search, ChevronDown, LogOut, ChevronRight } from 'lucide-react';
+import { ShoppingBag, User, Search, ChevronDown, LogOut, ChevronRight, Package } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import styles from './Header.module.css';
@@ -176,6 +176,11 @@ export const Header: React.FC = () => {
               <Search size={18} />
             </button>
           </form>
+
+          {/* Orders */}
+          <Link href="/profile" className={styles.cartIconBtn} title="My Orders" aria-label="My Orders">
+            <Package size={20} />
+          </Link>
 
           {/* Cart Toggle */}
           <button 

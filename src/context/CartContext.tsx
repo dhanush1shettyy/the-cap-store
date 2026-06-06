@@ -9,7 +9,7 @@ interface CartContextType {
   subtotal: number;
   totalItems: number;
   isLoadingCart: boolean;
-  addToCart: (product: Product, quantity?: number) => Promise<void>;
+  addToCart: (product: Product, quantity?: number, openDrawer?: boolean) => Promise<void>;
   updateQuantity: (cartItemId: number, quantity: number) => Promise<void>;
   removeFromCart: (cartItemId: number) => Promise<void>;
   clearCart: () => Promise<void>;
@@ -126,7 +126,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const addToCart = async (product: Product, quantity = 1) => {
+  const addToCart = async (product: Product, quantity = 1, openDrawer = true) => {
     if (token) {
       // Logged in: POST to server
       try {
@@ -143,7 +143,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         });
         if (res.ok) {
           await fetchBackendCart(token);
-          setIsCartDrawerOpen(true);
+          if (openDrawer) setIsCartDrawerOpen(true);
         }
       } catch (err) {
         console.error('Error adding item to backend cart:', err);
@@ -168,7 +168,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return [...prevItems, newGuestItem];
         }
       });
-      setIsCartDrawerOpen(true);
+      if (openDrawer) setIsCartDrawerOpen(true);
     }
   };
 

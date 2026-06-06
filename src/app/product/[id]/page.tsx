@@ -86,6 +86,13 @@ export default function ProductDetailPage({ params }: PageProps) {
     }
   };
 
+  const handleBuyNow = () => {
+    if (product) {
+      addToCart(product, quantity, false);
+      router.push('/checkout/summary');
+    }
+  };
+
   if (isLoading) {
     return (
       <div className={styles.loadingContainer}>
@@ -192,7 +199,15 @@ export default function ProductDetailPage({ params }: PageProps) {
                     style={{ flex: 1, padding: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.8rem' }}
                   >
                     <ShoppingBag size={18} />
-                    <span>CLAIM ITEM</span>
+                    <span>ADD</span>
+                  </button>
+                  
+                  <button 
+                    onClick={handleBuyNow}
+                    className="streetwear-btn"
+                    style={{ flex: 1, padding: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: 'white', color: 'black' }}
+                  >
+                    <span>BUY NOW</span>
                   </button>
                   
                   <button 
