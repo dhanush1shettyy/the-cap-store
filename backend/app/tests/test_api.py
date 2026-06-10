@@ -99,8 +99,8 @@ def test_get_products_with_filter():
     response = client.get("/api/products?brand=Supreme")
     assert response.status_code == 200
     products = response.json()
-    assert len(products) == 1
-    assert products[0]["brand"] == "Supreme"
+    assert len(products) == 3
+    assert all(p["brand"] == "Supreme" for p in products)
 
 def test_cart_operations():
     # 1. Fetch empty cart

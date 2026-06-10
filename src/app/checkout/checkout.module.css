@@ -327,6 +327,55 @@
   color: var(--text-primary);
 }
 
+.finalSummary {
+  margin-top: 1rem;
+  padding: 1.2rem;
+  background-color: #0d0d0d;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.summaryHeaderCompact {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--primary-red);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.finalSummaryRow,
+.finalTotalRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.finalSummaryRow strong,
+.finalTotalRow strong {
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  white-space: nowrap;
+}
+
+.finalTotalRow {
+  margin-top: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
 .submitBtn {
   margin-top: 2rem;
   width: 100%;
@@ -394,5 +443,25 @@
   
   .summaryBox {
     position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .formSection,
+  .itemsListLarge,
+  .totalsLarge {
+    padding: 1.2rem;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .cartItemLarge {
+    align-items: flex-start;
   }
 }

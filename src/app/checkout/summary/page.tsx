@@ -5,6 +5,8 @@ import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '../../../context/CartContext';
 import { ShoppingBag, ChevronRight } from 'lucide-react';
+import { formatPrice } from '../../../utils/currency';
+import { PENDING_CHECKOUT_KEY } from '../../../utils/orderStorage';
 import styles from '../checkout.module.css';
 
 export default function OrderSummaryPage() {
@@ -12,6 +14,8 @@ export default function OrderSummaryPage() {
   const { cartItems: cart, totalItems, subtotal: cartTotal } = useCart();
   
   useEffect(() => {
+    localStorage.removeItem(PENDING_CHECKOUT_KEY);
+
     if (totalItems === 0) {
       router.push('/shop');
     }
@@ -48,7 +52,7 @@ export default function OrderSummaryPage() {
                   <div className={styles.itemDetailsLarge}>
                     <span className={styles.itemBrand}>{item.product.brand}</span>
                     <h4 className={styles.itemNameLarge}>{item.product.name}</h4>
-                    <span className={styles.itemPriceLarge}>${(item.product.price * item.quantity).toFixed(2)}</span>
+                    <span className={styles.itemPriceLarge}>{formatPrice(item.product.price * item.quantity)}</span>
                   </div>
                 </div>
               ))}
@@ -57,7 +61,7 @@ export default function OrderSummaryPage() {
             <div className={styles.totalsLarge}>
               <div className={styles.totalsRow}>
                 <span>Subtotal</span>
-                <span>${cartTotal.toFixed(2)}</span>
+                <span>{formatPrice(cartTotal)}</span>
               </div>
               <div className={styles.totalsRow}>
                 <span>Shipping</span>
@@ -65,7 +69,7 @@ export default function OrderSummaryPage() {
               </div>
               <div className={`${styles.totalsRow} ${styles.grandTotalLarge}`}>
                 <span>TOTAL TO PAY</span>
-                <span>${cartTotal.toFixed(2)}</span>
+                <span>{formatPrice(cartTotal)}</span>
               </div>
             </div>
 

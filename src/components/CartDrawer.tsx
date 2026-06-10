@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
-import { X, Trash2, Plus, Minus, ShoppingBag, CheckCircle } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { X, Trash2, Plus, Minus, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { formatPrice } from '../utils/currency';
 import styles from './CartDrawer.module.css';
 
 export const CartDrawer: React.FC = () => {
@@ -15,30 +16,19 @@ export const CartDrawer: React.FC = () => {
     setIsCartDrawerOpen,
     updateQuantity,
     removeFromCart,
-    clearCart,
   } = useCart();
 
-  const [checkoutSuccess, setCheckoutSuccess] = useState(false);
-  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const router = useRouter();
 
-  const handleCheckout = async () => {
-    setIsCheckingOut(true);
-    // Simulate payment / api delay
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    await clearCart();
-    setIsCheckingOut(false);
-    setCheckoutSuccess(true);
-    // Auto reset success screen after 3 seconds
-    setTimeout(() => {
-      setCheckoutSuccess(false);
-      setIsCartDrawerOpen(false);
-    }, 3500);
+  const handleCheckout = () => {
+    setIsCartDrawerOpen(false);
+    router.push('/checkout/summary');
   };
 
   if (!isCartDrawerOpen) return null;
 
   return (
-    <div className={styles.overlay} onClick={() => !isCheckingOut && setIsCartDrawerOpen(false)}>
+    <div className={styles.overlay} onClick={() => setIsCartDrawerOpen(false)}>
       <div className={styles.drawer} onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div className={styles.header}>
@@ -47,10 +37,9 @@ export const CartDrawer: React.FC = () => {
             <h2>Your Cart</h2>
           </div>
           <button 
-            onClick={() => !isCheckingOut && setIsCartDrawerOpen(false)} 
+            onClick={() => setIsCartDrawerOpen(false)} 
             className={styles.closeBtn}
             aria-label="Close cart"
-            disabled={isCheckingOut}
           >
             <X size={24} />
           </button>
@@ -58,14 +47,7 @@ export const CartDrawer: React.FC = () => {
 
         {/* Content */}
         <div className={styles.content}>
-          {checkoutSuccess ? (
-            <div className={styles.successScreen}>
-              <CheckCircle size={64} className={styles.successIcon} />
-              <h3>Order Confirmed</h3>
-              <p>Welcome to the family. Your streetwear caps are being prepared for dispatch.</p>
-              <div className={styles.successBadge}>CROWN SECURED</div>
-            </div>
-          ) : cartItems.length === 0 ? (
+          {cartItems.length === 0 ? (
             <div className={styles.emptyState}>
               <ShoppingBag size={48} className={styles.emptyIcon} />
               <h3>Your cart is empty</h3>
@@ -128,7 +110,7 @@ export const CartDrawer: React.FC = () => {
                         {/* Price & Delete */}
                         <div className={styles.priceRow}>
                           <span className={styles.itemPrice}>
-                            ${(item.product.price * item.quantity).toFixed(2)}
+                            {formatPrice(item.product.price * item.quantity)}
                           </span>
                           <button
                             onClick={() => removeFromCart(item.id)}
@@ -148,7 +130,7 @@ export const CartDrawer: React.FC = () => {
               <div className={styles.checkoutPanel}>
                 <div className={styles.summaryRow}>
                   <span>Subtotal</span>
-                  <span className={styles.summaryPrice}>${subtotal.toFixed(2)}</span>
+                  <span className={styles.summaryPrice}>{formatPrice(subtotal)}</span>
                 </div>
                 <div className={styles.summaryRow} style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>
                   <span>Shipping</span>
@@ -159,11 +141,10 @@ export const CartDrawer: React.FC = () => {
 
                 <button
                   onClick={handleCheckout}
-                  disabled={isCheckingOut}
                   className="streetwear-btn"
                   style={{ width: '100%', padding: '1rem' }}
                 >
-                  {isCheckingOut ? 'Securing Transaction...' : 'Secure Checkout'}
+                  BUY NOW / CHECKOUT
                 </button>
                 
                 <p className={styles.checkoutDisclaimer}>

@@ -30,7 +30,7 @@ describe('ProductCard Component', () => {
     
     expect(screen.getByText('Supreme')).toBeInTheDocument();
     expect(screen.getByText('Retro Streetwear Cap')).toBeInTheDocument();
-    expect(screen.getByText('$85.00')).toBeInTheDocument();
+    expect(screen.getByText('₹85')).toBeInTheDocument();
     expect(screen.getByText('Snapbacks')).toBeInTheDocument();
   });
 });

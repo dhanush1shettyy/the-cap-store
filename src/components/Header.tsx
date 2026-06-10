@@ -178,7 +178,7 @@ export const Header: React.FC = () => {
           </form>
 
           {/* Orders */}
-          <Link href="/profile" className={styles.cartIconBtn} title="My Orders" aria-label="My Orders">
+          <Link href="/orders" className={styles.cartIconBtn} title="My Orders" aria-label="My Orders">
             <Package size={20} />
           </Link>
 

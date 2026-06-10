@@ -11,6 +11,8 @@ import { ProductCard } from '../../../components/ProductCard';
 import { Product } from '../../../types';
 import { useCart } from '../../../context/CartContext';
 import { API_URL } from '../../../context/AuthContext';
+import { formatPrice } from '../../../utils/currency';
+import { PENDING_CHECKOUT_KEY, createCheckoutItem } from '../../../utils/orderStorage';
 import styles from '../product.module.css';
 
 interface PageProps {
@@ -88,8 +90,14 @@ export default function ProductDetailPage({ params }: PageProps) {
 
   const handleBuyNow = () => {
     if (product) {
-      addToCart(product, quantity, false);
-      router.push('/checkout/summary');
+      localStorage.setItem(
+        PENDING_CHECKOUT_KEY,
+        JSON.stringify({
+          items: [createCheckoutItem(product, quantity)],
+          source: 'buy_now',
+        })
+      );
+      router.push('/checkout/details');
     }
   };
 
@@ -156,7 +164,7 @@ export default function ProductDetailPage({ params }: PageProps) {
             </div>
 
             <div className={styles.priceRow}>
-              <span className={styles.price}>${product.price.toFixed(2)}</span>
+              <span className={styles.price}>{formatPrice(product.price)}</span>
               {product.stock > 0 ? (
                 <span className={styles.stockBadge}>IN VAULT ({product.stock} LEFT)</span>
               ) : (

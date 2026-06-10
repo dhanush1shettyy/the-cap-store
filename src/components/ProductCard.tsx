@@ -6,6 +6,8 @@ import { useRouter } from 'next/navigation';
 import { ShoppingBag, Eye } from 'lucide-react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
+import { formatPrice } from '../utils/currency';
+import { PENDING_CHECKOUT_KEY, createCheckoutItem } from '../utils/orderStorage';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
@@ -25,8 +27,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const handleBuyNow = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addToCart(product, 1, false);
-    router.push('/checkout/summary');
+    localStorage.setItem(
+      PENDING_CHECKOUT_KEY,
+      JSON.stringify({
+        items: [createCheckoutItem(product, 1)],
+        source: 'buy_now',
+      })
+    );
+    router.push('/checkout/details');
   };
 
   return (
@@ -75,7 +83,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           {product.description || 'Premium streetwear headwear.'}
         </p>
         <div className={styles.priceRow}>
-          <span className={styles.price}>${product.price.toFixed(2)}</span>
+          <span className={styles.price}>{formatPrice(product.price)}</span>
           <span className={styles.category}>{product.category}</span>
         </div>
         <button 
